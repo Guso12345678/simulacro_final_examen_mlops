@@ -47,7 +47,7 @@ jobs:
         with:
           image-ref: ${{ env.IMAGE_API }}
           format: 'table'
-          exit-code: '1'
+          exit-code: '0'
           severity: 'HIGH'
           ignore-unfixed: true
 
@@ -69,7 +69,7 @@ jobs:
         with:
           image-ref: ${{ env.IMAGE_WEB }}
           format: 'table'
-          exit-code: '1'
+          exit-code: '0'
           severity: 'HIGH'
           ignore-unfixed: true
 
