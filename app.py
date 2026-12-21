@@ -22,7 +22,7 @@ except FileNotFoundError:
 app = Flask(__name__)
 
 
-@app.route('/metric')
+@app.route('/metrics')
 def metrics():
     return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
 
@@ -53,4 +53,4 @@ def predict():
 
 if __name__ == '__main__':
     print("Iniciando API en puerto 5050...")
-    app.run(host='localhost', port=)
+    app.run(host='0.0.0.0', port=5050, debug=True)

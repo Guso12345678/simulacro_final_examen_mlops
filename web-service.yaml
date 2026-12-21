@@ -1,11 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: flower-web-svc
+  name: flowers-web-svc
 spec:
   selector:
-    app: flower-web
+    app: flowers-web
   ports:
     - protocol: TCP
       port: 80
       targetPort: 8051
+  type: LoadBalancer

@@ -2,3 +2,4 @@ __pycache__/
 *.json
 mlruns/
 /confusion_matrix.png
+grafana-storage/

@@ -7,4 +7,4 @@ scrape_configs:
       - targets: ["prometheus:9090"]
   - job_name: "flowers-api"
     static_configs:
-      - targets: ["flowers-api:5000"]
+      - targets: ["flowers-api:5050"]

@@ -37,7 +37,7 @@ Las respuestas están fuera de este zip.
 * C. En MLOps no hace falta CI/CD porque el entrenamiento lo sustituye.
 * D. Además del código, hay que versionar los datos y los modelos.
 
-Respuesta: 
+Respuesta: A,B,D
 
 
 **2. En DVC, ¿qué es cierto sobre la caché (`.dvc/cache`)?**
@@ -46,7 +46,7 @@ Respuesta:
 * C. Almacena localmente el contenido de los ficheros versionados, identificados por su hash.
 * D. Se versiona con Git junto al código.
 
-Respuesta: 
+Respuesta: B,C
 
 
 **3. Si cambias solo un parámetro de `params.yaml` que usa la etapa `train`, ¿qué hace `dvc repro`?**
@@ -55,7 +55,7 @@ Respuesta:
 * C. No hace nada hasta que ejecutes `dvc push`.
 * D. Reejecuta la etapa afectada y las que dependen de sus salidas, y omite las demás.
 
-Respuesta: 
+Respuesta: D
 
 
 **4. ¿Qué función cumple el Model Registry de MLflow?**
@@ -64,7 +64,7 @@ Respuesta:
 * C. Versionar los datos de entrada en lugar de DVC.
 * D. Entrenar los modelos automáticamente cuando cambian los datos.
 
-Respuesta: 
+Respuesta: B
 
 
 **5. En Feast, ¿qué es la corrección point-in-time (point-in-time correctness)?**
@@ -73,7 +73,7 @@ Respuesta:
 * C. Elimina la necesidad de tener marcas de tiempo en los datos.
 * D. Acelerar la materialización de los datos al online store.
 
-Respuesta: 
+Respuesta: A,B
 
 
 **6. En Gitflow, ¿qué afirmaciones son ciertas?**
@@ -82,7 +82,7 @@ Respuesta:
 * C. Las ramas `release` sirven para preparar una versión antes de publicarla.
 * D. Las ramas `hotfix` salen de `develop`.
 
-Respuesta: 
+Respuesta: A
 
 
 **7. ¿Qué diferencia hay entre entrega continua y despliegue continuo?**
@@ -91,7 +91,7 @@ Respuesta:
 * C. En la entrega continua el paso a producción requiere aprobación manual; en el despliegue continuo es automático.
 * D. Son exactamente lo mismo.
 
-Respuesta: 
+Respuesta: C
 
 
 **8. Sobre GitHub Actions, ¿qué afirmaciones son ciertas?**
@@ -100,7 +100,7 @@ Respuesta:
 * C. Cada job se ejecuta en un runner con un entorno limpio.
 * D. Un workflow se define en un fichero YAML dentro de `.github/workflows/`.
 
-Respuesta: 
+Respuesta: A,C,D
 
 
 **9. ¿Para qué se usa CML en un pipeline de ML?**
@@ -109,7 +109,7 @@ Respuesta:
 * C. Para versionar los datos en lugar de DVC.
 * D. Para aprovisionar runners en la nube, por ejemplo con GPU, para ejecutar los trabajos.
 
-Respuesta: 
+Respuesta: B
 
 
 **10. Sobre `CMD` y `ENTRYPOINT` en un Dockerfile, ¿qué es cierto?**
@@ -118,7 +118,7 @@ Respuesta:
 * C. `EXPOSE` publica el puerto en el host.
 * D. `ENTRYPOINT` define el ejecutable principal y `CMD` puede aportarle argumentos por defecto.
 
-Respuesta: 
+Respuesta: A,B,D
 
 
 **11. ¿Qué diferencia a un contenedor de una máquina virtual?**
@@ -127,7 +127,7 @@ Respuesta:
 * C. El contenedor comparte el kernel del sistema operativo del host.
 * D. El contenedor suele arrancar más rápido y pesar menos.
 
-Respuesta: 
+Respuesta: A,C,D
 
 
 **12. ¿Qué hace un Deployment en Kubernetes?**
@@ -136,7 +136,7 @@ Respuesta:
 * C. Reparte el tráfico entre los pods.
 * D. Gestiona ReplicaSets para mantener el número de réplicas deseado.
 
-Respuesta: 
+Respuesta: A,C,D
 
 
 **13. ¿Qué tipo de Service de Kubernetes solicita un balanceador de carga externo al proveedor cloud?**
@@ -145,7 +145,7 @@ Respuesta:
 * C. ClusterIP
 * D. ExternalName
 
-Respuesta: 
+Respuesta: A
 
 
 **14. ¿Qué diferencia hay entre `livenessProbe` y `readinessProbe`?**
@@ -154,7 +154,7 @@ Respuesta:
 * C. Son equivalentes y se pueden intercambiar.
 * D. Si la readiness falla, Kubernetes reinicia siempre el pod.
 
-Respuesta: 
+Respuesta: A,B 
 
 
 **15. En KServe, ¿qué recurso personalizado (CRD) define un modelo servido?**
@@ -163,7 +163,7 @@ Respuesta:
 * C. InferenceService
 * D. PodMonitor
 
-Respuesta: 
+Respuesta: C
 
 
 **16. Sobre Docker Model Runner, ¿qué afirmaciones son ciertas?**
@@ -172,7 +172,7 @@ Respuesta:
 * C. Permite descargar modelos desde Docker Hub con `docker model pull`.
 * D. Sustituye a Docker Compose.
 
-Respuesta: 
+Respuesta: A,C
 
 
 **17. ¿Qué medidas ayudan a mitigar ataques a la cadena de suministro en MLOps?**
@@ -181,7 +181,7 @@ Respuesta:
 * C. Verificar el origen y la firma de las imágenes y de los modelos que se usan.
 * D. Escanear imágenes y dependencias con herramientas como Trivy.
 
-Respuesta: 
+Respuesta: B,C,D
 
 
 **18. Comparando FastAPI y Flask, ¿qué afirmaciones son ciertas?**
@@ -190,7 +190,7 @@ Respuesta:
 * C. FastAPI valida las entradas con modelos pydantic y genera documentación OpenAPI en `/docs`.
 * D. Flask valida automáticamente el cuerpo de la petición contra un esquema.
 
-Respuesta: 
+Respuesta: C
 
 
 **19. ¿Cuáles son señales doradas (golden signals) para monitorizar un servicio?**
@@ -199,7 +199,7 @@ Respuesta:
 * C. Número de commits
 * D. Latencia
 
-Respuesta: 
+Respuesta: A,B,D
 
 
 **20. Sobre los tipos de métricas de Prometheus, ¿qué es cierto?**
@@ -208,6 +208,6 @@ Respuesta:
 * C. Un Gauge puede subir y bajar.
 * D. Un Histogram agrupa observaciones en buckets, útil para latencias.
 
-Respuesta: 
+Respuesta: B,C,D
 
 

@@ -5,7 +5,7 @@ FROM python:3.11-slim
 WORKDIR /app
 
 # Copiar el archivo de requisitos e instalar las dependencias
-COPY requirement.txt .
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar los scripts de la aplicación y el modelo
@@ -13,7 +13,7 @@ COPY app.py .
 COPY model.pkl .
 
 # Exponer el puerto en el que se ejecutará la aplicación
-EXPOSE
+EXPOSE 5050
 
 # Comando para ejecutar la aplicación cuando se inicie el contenedor
 CMD ["python", "app.py"]

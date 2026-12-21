@@ -23,7 +23,7 @@ jobs:
           install_components: 'gke-gcloud-auth-plugin'
 
       - name: Get GKE credentials
-        run: gcloud container clusters get-credentials ${{ vars.GKE_CLUSTE }} --zone ${{ vars.GKE_ZONE }} --project ${{ vars.GCP_PROJECT_ID }}
+        run: gcloud container clusters get-credentials ${{ vars.GKE_CLUSTER }} --zone ${{ vars.GKE_ZONE }} --project ${{ vars.GCP_PROJECT_ID }}
 
       - name: Install dependencies
         run: |
@@ -31,14 +31,14 @@ jobs:
           pip install -r requirements.txt
 
       - name: Configure Docker to use GCR
-        run: echo sin-configurar
+        run: gcloud auth configure-docker
       # ----------------------------------------------------------------------
       # 1. API: CONSTRUCCIÓN, ESCANEO Y PUSH
       # ----------------------------------------------------------------------
       - name: Build API Docker Image
         id: build_api
         run: |
-          IMAGE_NAME="gcr.io/${{ vars.GCP_PROJECT_ID }}/flower-api:latest"
+          IMAGE_NAME="gcr.io/${{ vars.GCP_PROJECT_ID }}/flowers-api:latest"
           docker build -t $IMAGE_NAME .
           echo "IMAGE_API=$IMAGE_NAME" >> $GITHUB_ENV
         
@@ -48,7 +48,7 @@ jobs:
           image-ref: ${{ env.IMAGE_API }}
           format: 'table'
           exit-code: '1'
-          severity: ''
+          severity: 'HIGH'
           
       - name: Push API Docker Image
         run: docker push ${{ env.IMAGE_API }}
@@ -59,7 +59,7 @@ jobs:
       - name: Build Web Docker Image
         id: build_web
         run: |
-          IMAGE_NAME="gcr.io/${{ vars.GCP_PROJECT_ID }}/:latest"
+          IMAGE_NAME="gcr.io/${{ vars.GCP_PROJECT_ID }}/flowers-web:latest"
           docker build -t $IMAGE_NAME -f Dockerfile.web .
           echo "IMAGE_WEB=$IMAGE_NAME" >> $GITHUB_ENV
           
