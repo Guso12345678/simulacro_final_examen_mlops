@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flower-web-deploy
+  labels:
+    app: flower-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flower-web
+  template:
+    metadata:
+      labels:
+        app: flower-web
+    spec:
+      containers:
+      - name: flower-web
+        image: gcr.io/id-de-tu-proyecto/flower-web:latest
+        ports:
+        - containerPort: 8501
+        env:
+        - name: API_URL
+          value: http://flower-api-service:5050/predict 

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flower-api-deploy
+  labels:
+    app: flower-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app:
+  template:
+    metadata:
+      labels:
+        app: flower-api
+    spec:
+      containers:
+      - name: flower-api
+        image: gcr.io/id-de-tu-proyecto/flower-ap:latest
+        ports:
+        - name: http
+          containerPort: 5000
