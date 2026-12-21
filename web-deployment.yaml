@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: flowers-web
-        image: gcr.io/modelos-icai2026/flowers-web:latest
+        image: gcr.io/ingenieriamodelos-icai2026/flowers-web:latest
         ports:
         - containerPort: 8501
         env:
